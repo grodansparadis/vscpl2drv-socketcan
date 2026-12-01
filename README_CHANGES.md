@@ -7,9 +7,10 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
-## v2026.12.0 - 2026-12-01
+## v2026.12.1 - 2026-12-01
 
 - Build against vscp v26.12.1.3 (was d75d4f5c6)
+- The .deb can be loaded: spdlog is linked into the driver (it was built as libspdlog.so.1.17, which the package did not install, so loading the driver failed), and the package depends on the runtime libraries the driver needs (it depended on libexpat-dev and libssl-dev)
 - Build the VSCP helper logging sources (vscphelperlogging.cpp and the forwarder), which vscphelper.cpp needs since the latest vscp
 - Build against the latest vscp master (d75d4f5c6)
 - Man page vscpl2drv-socketcan(1) describes the driver and its configuration file. It is converted from man/vscpl2drv-socketcan.1.md with pandoc when the driver is built and installed in share/man/man1; old man page scripts and generated files are removed

@@ -126,7 +126,8 @@ IF(EXISTS "${CMAKE_ROOT}/Modules/CPack.cmake")
   SET(CPACK_NSIS_URL_INFO_ABOUT ${APP_URL})
 
 
-    SET(CPACK_DEBIAN_PACKAGE_DEPENDS " libexpat-dev, libssl-dev ")
+    # The runtime libraries the driver is linked with (libssl, libexpat ...)
+    SET(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
     SET(CPACK_DEBIAN_PACKAGE_PRIORITY "optional")
     SET(CPACK_DEBIAN_PACKAGE_SECTION "network")
     SET(CPACK_DEBIAN_ARCHITECTURE ${CMAKE_SYSTEM_PROCESSOR})
@@ -190,7 +191,15 @@ FetchContent_Declare(
     GIT_REPOSITORY https://github.com/gabime/spdlog.git
     GIT_TAG v1.17.0
 )
+# spdlog as a static library inside the driver: BUILD_SHARED_LIBS (ON for the
+# driver) made it libspdlog.so.1.17, which the package does not install, so
+# the driver could not be loaded
+set(_vscpdrv_build_shared ${BUILD_SHARED_LIBS})
+set(BUILD_SHARED_LIBS OFF)
+set(SPDLOG_BUILD_SHARED OFF CACHE BOOL "" FORCE)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 FetchContent_MakeAvailable(spdlog)
+set(BUILD_SHARED_LIBS ${_vscpdrv_build_shared})
 
 FetchContent_Declare(
     nlohmann_json
