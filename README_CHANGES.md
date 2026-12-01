@@ -7,7 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
-## v2026.12.1 - 2026-12-01
+## v2026.12.2 - 2026-12-01
 
 - Build against vscp v26.12.1.3 (was d75d4f5c6)
 - The .deb can be loaded: spdlog is linked into the driver (it was built as libspdlog.so.1.17, which the package did not install, so loading the driver failed), and the package depends on the runtime libraries the driver needs (it depended on libexpat-dev and libssl-dev)
