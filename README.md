@@ -4,6 +4,8 @@
 ![Linux Build](https://github.com/grodansparadis/vscpl2drv-socketcan/actions/workflows/build.yml/badge.svg) 
 [![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 
+**Documentation:** <https://docs.vscp.org/>
+
 Socketcan level II driver
 
 - **Available for:** Linux (Debian,Raspberry Pi 64-bit (ARM64) and 32-bit (ARMHF))
